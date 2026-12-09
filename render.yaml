@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mwp-relay-df8cc4
+    runtime: docker
+    plan: free
+    dockerfilePath: ./relay/Dockerfile
+    dockerContext: ./relay
+    healthCheckPath: /
+    envVars:
+      - key: RELAY_TOKEN
+        value: 73b7652bc35e3fbb0dc4f528
+      - key: TRUST_PROXY
+        value: "1"
+      - key: MAX_PER_IP
+        value: "50"
